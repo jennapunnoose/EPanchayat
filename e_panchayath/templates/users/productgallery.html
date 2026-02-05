@@ -1,0 +1,71 @@
+{% extends 'users/base.html' %}
+{% load static %}
+{% block content %}
+
+
+<!-- Header Start -->
+{% comment %} <div class="jumbotron jumbotron-fluid mb-5">
+    <div class="container text-center py-5">
+        <h1 class="text-primary mb-4">Farmer Products Page</h1>
+        <h1 class="text-white display-3 mb-5">Gallery</h1>
+        <div class="mx-auto" style="width: 100%; max-width: 600px;">
+            {% comment %} <div class="input-group">
+                <input type="text" class="form-control border-light" style="padding: 30px;" placeholder="Tracking Id">
+                <div class="input-group-append">
+                    <button class="btn btn-primary px-3">Track & Trace</button>
+                </div>
+            </div> 
+        </div>
+    </div>
+</div> {% endcomment %}
+<!-- Header End -->
+
+<div class="container-fluid pt-5">
+
+    <div class="container">
+        <div class="text-center pb-2">
+            <h1 class="text-primary mb-4">Farmer Products Page</h1>
+            <p class="mb-4">Products
+                                Buy Online</p>
+        </div>
+        
+        <div class="row">
+            {% for i in view_pp %}
+            <div class="col-lg-3 col-md-6">
+                <div class="card">
+                    <img class="card-img-top" style="max-width: 220px;max-height:140px;" src="/media/{{ i.image }}" alt="">                   
+                    <div class="card-body text-center p-0">
+                        <br>
+                        <div class="team-text">
+                            <h1 class="font-weight-bold"> {{ i.product_name }}</h1>
+                            <span style="color:black;">₹{{ i.price }}/kg</span>
+                            {% comment %} <p>Quantity Available - {{ i.total_qty}}</p> {% endcomment %}
+                            {% if i.total_qty <= '0' %}
+                            <p>Available qty : Out of stock</p>
+                            {% else %}
+                            <p>Available qty: {{i.total_qty}}</p>
+                            
+                        </div>
+                        <br>
+                        <p>{{ i.desc}}</p>
+                        <a href="update_cart?id={{i.id}}" class="cart-btn" onclick="myFunctions()"><i class="fa fa-shopping-cart"></i>Add to Cart</a>
+                        <br>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+            
+            
+            
+        
+    </div>
+</div>
+<script>
+    function myFunctions() {
+      alert("Product added to cart");
+    }
+    </script>
+{% endblock %}

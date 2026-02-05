@@ -1,0 +1,73 @@
+{% extends 'staff/base.html' %}
+{% load static %}
+{% block content %}
+
+
+<!-- Header Start -->
+{% comment %} <div class="jumbotron jumbotron-fluid mb-5">
+    <div class="container text-center py-5">
+        <h1 class="text-primary mb-4">Products Page</h1>
+        <h1 class="text-white display-3 mb-5">Lists</h1>
+        <div class="mx-auto" style="width: 100%; max-width: 600px;">
+            {% comment %} <div class="input-group">
+                <input type="text" class="form-control border-light" style="padding: 30px;" placeholder="Tracking Id">
+                <div class="input-group-append">
+                    <button class="btn btn-primary px-3">Track & Trace</button>
+                </div>
+            </div> 
+        </div>
+    </div>
+</div> {% endcomment %}
+<!-- Header End -->
+<h1 class="text-primary ">Farmer's Products Page</h1>
+<div class="container-fluid py-5">
+    <div class="table-responsive text-nowrap">
+        <table class="table table-dark table-hover">
+            
+          <thead>
+            <tr>
+                
+                <th>Product Name</th> 
+                <th>Image</th>
+                <th>Unit Price</th>
+                <th>Total Quantity</th>
+                <th>Current Quantity</th>
+                <th>Farmer</th>
+                <th>Amount Paid to farmer </th>
+                <th>Profit Percentage </th>
+                <th>Action</th>
+                                      
+            </tr>
+          </thead>
+        <tbody class="table-border-bottom-0">
+            {% for i in view_pp %}
+            <tr>
+
+                <td>{{ i.product_name }}</td>
+                <td><img style="max-width: 100px;max-height:140px;" src="/media/{{ i.image }}"></td>
+                
+                <td>{{ i.price }}</td> 
+                <td>{{ i.net_qty }}</td>
+                <td>{{ i.total_qty }}</td>
+                <td>{{ i.farmer_name }}</td>
+                <td>{{ i.farmer_amount }}</td>
+                <td>{{ i.percentage }} %</td>
+                {% comment %} <td>{{ i.ward }}</td> {% endcomment %}
+                <td><a href="remove?id={{i.id}}" onclick="myFunctions()" class="btn btn-success">Remove</a></td>
+            </tr>
+
+
+            {% endfor %}
+
+
+
+        </tbody>
+        </table>
+    </div>
+</div>
+<script>
+    function myFunctions() {
+      alert("Product removed from the list");
+    }
+    </script>
+{% endblock %}

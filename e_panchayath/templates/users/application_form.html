@@ -1,0 +1,189 @@
+{% extends 'users/base.html' %}
+{% load static %}
+{% block content %}
+{% if message %}
+<script>
+alert("{{ message }}")
+</script>
+{% endif %}
+
+<!-- Header Start -->
+{% comment %} <div class="jumbotron jumbotron-fluid mb-5">
+    <div class="container text-center py-5">
+        <h1 class="text-primary mb-4">Application Form Page</h1>
+        <h1 class="text-white display-3 mb-5">Fill the form given below</h1>
+        <div class="mx-auto" style="width: 100%; max-width: 600px;">
+            {% comment %} <div class="input-group">
+                <input type="text" class="form-control border-light" style="padding: 30px;" placeholder="Tracking Id">
+                <div class="input-group-append">
+                    <button class="btn btn-primary px-3">Track & Trace</button>
+                </div>
+            </div> 
+        </div>
+    </div>
+</div> {% endcomment %}
+<!-- Header End -->
+
+<!-- Contact Start -->
+<div class="container-fluid py-12">
+    <div class="container">
+    <h1 class="text-primary mb-4">Application Form</h1>
+        <p class="text-black">Fill the form given below</p>
+    </div>
+    <div class="container">
+            <div class="col-lg-12">
+                <h6 class="text-primary text-uppercase font-weight-bold"></h6>
+                {% comment %} <h1 class="mb-8" style="padding: 20px;">Application Form</h1> {% endcomment %}
+                <div class="contact-form bg-secondary" style="padding: 20px;">
+                    <div id="success"></div>
+
+                    <form id="register-form" action="" method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <div class="control-group">
+                            <label for="service"> Service:</label>
+                            <select class="custom-select border-0 px-4" style="height: 47px;" id="service" name="service" placeholder="Choose your service requirement">
+                                {% for d in service %}
+                                             <option value="{{d.id}}">{{d.service}} </option>
+                                                     {% endfor %}
+                             </select>
+                        </div>
+                          
+
+                        <div class="control-group">
+                            <label for="name"> Full Name:</label>
+                            <input type="text" class="form-control border-0 p-4" id="fname" name="fname" placeholder="Your Full Name"
+                                required="required" data-validation-required-message="Please enter your full name as per records" />
+                            <p class="help-block text-danger"></p>
+                        </div>
+                        <div class="control-group">
+                            <label for="email">Mail Id:</label>
+                            <input type="email" class="form-control border-0 p-4" id="email" name="email" placeholder="Your Email Id"
+                            onfocus="this.placeholder = ''" onblur="this.placeholder = 'Valid Email Address'" pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,63}$" required>
+                            <p class="help-block text-danger"></p>
+                        </div>
+                        <div class="control-group">
+                            <label for="number">Mobile Number:</label>
+                            <input type="text" class="form-control border-0 p-4"  name="number" placeholder="Your Mobile Number"
+                            required pattern="[6-9]{1}[0-9]{9}">
+                            <p class="help-block text-danger"></p>
+                        </div>
+                        <div class="control-group">
+                            <label for="image">Upload necessary Document</label>
+                            <input type="file" class="form-control border-0 p-4" id="image" name="image" 
+                                required="required" data-validation-required-message="Please upload your photo" />
+                            <p class="help-block text-danger"></p>
+                        </div>
+                        {% comment %} <div class="control-group">
+                            <label for="name"> Qualification:</label>
+                            <input type="text" class="form-control border-0 p-4" id="qualification" name="qualification" placeholder="Your Qualification"
+                                required="required" data-validation-required-message="Please enter your qualification" />
+                            <p class="help-block text-danger"></p>
+                        </div> {% endcomment %}
+                        <div class="control-group">
+                            <label for="gender">Gender:</label>
+                            <select class="custom-select border-0 px-4" style="height: 47px;" name="gender">
+                                <option selected>Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">female</option>
+                                <option value="Other">other</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="name">Marital Status:</label>
+                            <select class="custom-select border-0 px-4" style="height: 47px;" name="marital" required="required">
+                                <option selected>Select Status</option>
+                                <option value="Seperated">Seperated</option>
+                                <option value="Widow/Widower">Widow/Widower</option>
+                                <option value="Married">Married</option>
+                                <option value="Divorced">Divorced</option>
+                                <option value="Single">Single</option>
+                              </select>                            
+                        </div>
+                        <div class="control-group">
+                            <label for="dob">Date Of Birth:</label>
+                            <input type="date" class="form-control border-0 p-4" style="height: 47px;" id="date" name="date" placeholder="Your D.O.B"
+                                required="required" data-validation-required-message="Please enter your date of birth" />
+                            <p class="help-block text-danger"></p>
+                        </div>
+                        <div class="control-group">
+                            <label for="name">Address Line1:</label>
+                            <input type="text" class="form-control border-0 p-4" id="address1" name="address1" placeholder="Your House Name"
+                                required="required" data-validation-required-message="Please enter your house name" />
+                            <p class="help-block text-danger"></p>
+                        </div>
+                        <div class="control-group">
+                            <label for="name">Address Line2:</label>
+                            <input type="text" class="form-control border-0 p-4" id="address2" name="address2" placeholder="Your Street Name"
+                                required="required" data-validation-required-message="Please enter your street name" />
+                            <p class="help-block text-danger"></p>
+                        </div>
+                        <div class="control-group">
+                            <label for="name">Country:</label>
+                            <input type="text" class="form-control border-0 p-4" id="country" name="country" placeholder="Your country Name"
+                                required="required" data-validation-required-message="Please enter your country name" />
+                            <p class="help-block text-danger"></p>
+                        </div>
+                        <div class="control-group">
+                            <label for="name">State:</label>
+                            <input type="text" class="form-control border-0 p-4" id="state" name="state" placeholder="Your State"
+                                required="required" data-validation-required-message="Please enter your state" />
+                            <p class="help-block text-danger"></p>
+                        </div>
+                        <div class="control-group">
+                            <label for="name">District:</label>
+                            <input type="text" class="form-control border-0 p-4" id="district" name="district" placeholder="Your district Name"
+                                required="required" data-validation-required-message="Please enter your district name" />
+                            <p class="help-block text-danger"></p>
+                        </div>
+                        {% comment %} <div class="control-group">
+                            <label for="name">Panchayat:</label>
+                            <input type="text" class="form-control border-0 p-4" id="panchayat" name="panchayat" placeholder="Your Panchayat Name"
+                                required="required" data-validation-required-message="Please enter your street name" />
+                            <p class="help-block text-danger"></p>
+                        </div> {% endcomment %}
+                        <div class="control-group">
+                            <label for="name">Pincode:</label>
+                            <input type="text" class="form-control border-0 p-4" id="pincode" name="pincode" placeholder="Your Pincode"
+                            required pattern="[0-9]{6}">
+                            <p class="help-block text-danger"></p>
+                        </div>
+                        
+                        {% comment %} <div class="control-group">
+                            <label for="number">Ward Number:</label>
+                            <select class="custom-select border-0 px-4" style="height: 47px;" id="number" name="ward" required="required">
+                                <option value="">Select Ward</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                                <option value="10">10</option>
+                            </select>                            
+                        </div> {% endcomment %}
+                        {% comment %} <div class="control-group">
+                            <label for="password">Password:</label>
+                            <input type="password" class="form-control border-0 p-4" id="password" name="password" placeholder="Your Password"
+                                required="required" data-validation-required-message="Please enter your password" />
+                            <p class="help-block text-danger"></p>
+                        </div> {% endcomment %}
+                        <div>
+                            <input type="submit" value="Apply here" class="btn btn-primary py-3 px-5" onclick="myFunctions()">
+                        </div>
+                    </form>
+                </div>
+            </div>
+        
+    </div>
+</div>
+<!-- Contact End -->
+<script>
+    function myFunctions() {
+      alert("Application submitted successfully");
+    }
+    </script>
+{% endblock %}

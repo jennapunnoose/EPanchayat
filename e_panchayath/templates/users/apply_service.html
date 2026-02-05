@@ -1,0 +1,58 @@
+{% extends 'users/base.html' %}
+{% load static %}
+{% block content %}
+{% if message %}
+<script>
+alert("{{ message }}")
+</script>
+{% endif %}
+
+<!-- Header Start -->
+{% comment %} <div class="jumbotron jumbotron-fluid mb-5">
+    <div class="container text-center py-5">
+        <h1 class="text-primary mb-4">Apply for Service</h1>
+        <h1 class="text-white display-3 mb-5">Online Services</h1>
+        <div class="mx-auto" style="width: 100%; max-width: 600px;">
+            {% comment %} <div class="input-group">
+                <input type="text" class="form-control border-light" style="padding: 30px;" placeholder="Tracking Id">
+                <div class="input-group-append">
+                    <button class="btn btn-primary px-3">Track & Trace</button>
+                </div>
+            </div> 
+        </div>
+    </div>
+</div> {% endcomment %}
+<!-- Header End -->
+<h1 class="text-primary mb-4">Currently Available Services</h1>
+<div class="container-fluid py-5">
+    
+    <div class="table-responsive text-nowrap">
+        <table class="table table-dark table-hover">
+            
+          <thead>
+            <tr>
+                <th>Service ID</th> 
+                <th>Service</th> 
+                {% comment %} <th>Apply</th>                {% endcomment %}
+       
+            </tr>
+          </thead>
+        <tbody class="table-border-bottom-0">
+            {% for i in serve %}
+            <tr>
+
+                <td>{{ i.id }}</td>
+                <td>{{ i.service }}</td>
+                {% comment %} <td><a href="applyapplication" class="btn btn-primary">Apply</a></td>  {% endcomment %}
+
+
+            {% endfor %}
+
+
+
+        </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

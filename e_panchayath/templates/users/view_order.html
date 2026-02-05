@@ -1,0 +1,61 @@
+{% extends 'users/base.html' %}
+{% load static %}
+{% block content %}
+{% if message %}
+<script>
+alert("{{ message }}")
+</script>
+{% endif %}
+
+{% comment %} <!-- Header Start -->
+<div class="jumbotron jumbotron-fluid mb-5">
+    <div class="container text-center py-5">
+        <h1 class="text-primary mb-4"></h1>
+        <h1 class="text-white display-3 mb-5">Booking</h1>
+        <div class="mx-auto" style="width: 100%; max-width: 600px;">
+            {% comment %} <div class="input-group">
+                <input type="text" class="form-control border-light" style="padding: 30px;" placeholder="Tracking Id">
+                <div class="input-group-append">
+                    <button class="btn btn-primary px-3">Track & Trace</button>
+                </div>
+            </div> 
+        </div>
+    </div>
+</div>
+<!-- Header End --> {% endcomment %}
+<h1 class="text-primary mb-4">Confirmed Bookings</h1>
+<div class="container-fluid py-5">
+    
+    <div class="table-responsive text-nowrap">
+        <table class="table table-dark table-hover">
+            
+          <thead>
+            <tr>
+                <th>Product Name</th>
+                <th>Image</th>
+                <th>Purchased Qty(kg)</th>
+                <th>Total amount paid</th>
+                <th>Payment status</th>
+
+            </tr>
+          </thead>
+        <tbody class="table-border-bottom-0">
+            {% for i in pro %}
+            <tr>
+
+                <td>{{ i.product.product_name }}</td>
+                <td><img style="max-width: 200px;max-height:140px;" src="/media/{{ i.product.image }}"></td>
+                <td>{{ i.qty }}</td>
+                <td>{{ i.amount }}</td>
+                <td>{{i.payment}}</td>
+
+            {% endfor %}
+
+
+
+        </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

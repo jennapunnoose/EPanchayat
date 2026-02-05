@@ -1,0 +1,73 @@
+{% extends 'users/base.html' %}
+
+{% load static %}
+
+
+{% block content %}
+
+{% if message %}
+<script>
+alert("{{ message }}")
+</script>
+{% endif %}
+{% comment %} <div class="jumbotron jumbotron-fluid mb-5">
+    <div class="container text-center py-5">
+<!--        <h1 class="text-primary mb-4">Farmer Products Page</h1>-->
+        <h1 class="text-white display-3 mb-5">Cart</h1>
+        <div class="mx-auto" style="width: 100%; max-width: 600px;">
+            {% comment %} <div class="input-group">
+                <input type="text" class="form-control border-light" style="padding: 30px;" placeholder="Tracking Id">
+                <div class="input-group-append">
+                    <button class="btn btn-primary px-3">Track & Trace</button>
+                </div>
+            </div> 
+        </div>
+    </div>
+</div> {% endcomment %}
+
+<div class="container text-center py-5">
+    <h1 class="text-dark">Cart</h1>
+            <table class="table table-bordered table-striped table-hover" style="background-color: #002633;margin-top:50px">
+
+
+
+                                <th class="success" style="color: white;">Product</th>
+                                <th class="success" style="color: white;">Image</th>
+                                <th class="success" style="color: white;">Price</th>
+                                <th class="success" style="color: white;">Available Qty</th>
+                                <th class="success" style="color: white;">Req_qty(kg)</th>
+                                {% comment %} <th class="success" style="color: white;">cancel</th> {% endcomment %}
+
+
+              {% for i in cart %}
+                                <tr style="background-color:white;width: 700px;">
+
+                                    <td>{{ i.product_name }}</td>
+                                    <td><img style="max-width: 200px;max-height:140px;" src="/media/{{ i.image }}"></td>
+                                    <td>{{ i.price }}</td>
+                                    <td>{{ i.total_qty }}</td>
+                                    <form action="CartView" method="post">
+                                        {% csrf_token %}
+                                    <td class="align-middle">
+                                        <input type="number" name="qty">
+                                        <input type="hidden" name="id" value="{{ i.id }}">
+                                        <button class="btn btn-md square bg-light border mt-4" type="submit" onclick="myFunctions()">Update</button></form></td>
+
+                                    {% comment %} <td><button style="background-color:limegreen"><a href="cancel_order?id={{ i.id}}&id1={{ i.product.id}}" class=" btn btn-success" >Remove item</a></button></td> {% endcomment %}
+                                    {% comment %} &id1={{ i.product_id}} {% endcomment %}
+                                </tr>
+
+
+              {% endfor %}
+
+
+
+            </table>
+           
+</div>
+<script>
+    function myFunctions() {
+      alert("Required Quantity updated");
+    }
+    </script>
+{% endblock %}
